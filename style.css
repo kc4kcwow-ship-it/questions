@@ -1,0 +1,276 @@
+/* --- Fonts & Color Variables --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap');
+
+:root {
+    --bg-dark: #050505;
+    --neon-pink: #ff0055;
+    --neon-purple: #8a2be2;
+    --glass-bg: rgba(15, 15, 20, 0.7);
+    --text-main: #f0f0f0;
+}
+
+/* --- Base Layout & Animated Background --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 0, 85, 0.15), rgba(0, 0, 0, 1) 70%);
+    background-size: 200% 200%;
+    animation: auraShift 10s ease infinite;
+    color: var(--text-main);
+    text-align: center;
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+@keyframes auraShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Cinematic Dark Edges */
+.vignette {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    box-shadow: 0 0 150px rgba(0,0,0,0.9) inset;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* --- Typography --- */
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-pink);
+    margin-bottom: 15px;
+}
+
+p {
+    font-weight: 300;
+    font-size: 16px;
+    color: #b3b3b3;
+    line-height: 1.6;
+}
+
+/* --- Glassmorphism Panels (The Menus) --- */
+.screen {
+    display: none;
+    position: relative;
+    z-index: 200; /* Keeps panels above background but below full-screen videos */
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 0, 85, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(255, 0, 85, 0.1);
+    max-width: 500px;
+    width: 100%;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Buttons & Inputs --- */
+.glow-btn {
+    background: transparent;
+    color: #fff;
+    border: 2px solid var(--neon-pink);
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.2) inset;
+}
+
+.glow-btn:hover {
+    background: var(--neon-pink);
+    box-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+    transform: translateY(-2px);
+    color: #000;
+}
+
+.sleek-input {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--neon-purple);
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 18px;
+    width: 70px;
+    text-align: center;
+    margin: 15px 0;
+    outline: none;
+    font-family: 'Orbitron', sans-serif;
+    transition: 0.3s;
+}
+
+.sleek-input:focus {
+    box-shadow: 0 0 15px var(--neon-purple);
+    border-color: #fff;
+}
+
+/* High Z-Index Return Button (So she can exit the giant video) */
+.back-btn {
+    position: relative;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 25px;
+    border: 1px solid var(--neon-pink);
+    border-radius: 30px;
+    color: #fff;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+}
+
+.back-btn:hover {
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* --- Photo Catch Game --- */
+#game-area {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 55vh;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--neon-pink);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.glow-text {
+    color: var(--neon-purple);
+    text-shadow: 0 0 8px var(--neon-purple);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.catch-icon {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #fff, var(--neon-pink));
+    border-radius: 50%;
+    cursor: crosshair;
+    box-shadow: 0 0 20px var(--neon-pink);
+    transition: top 0.8s ease-in-out, left 0.8s ease-in-out, transform 0.2s; 
+    animation: pulse 1.5s infinite;
+}
+
+.catch-icon:hover {
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px var(--neon-pink); }
+    50% { box-shadow: 0 0 30px var(--neon-pink); }
+    100% { box-shadow: 0 0 15px var(--neon-pink); }
+}
+
+/* --- Massive Full-Screen Video Player --- */
+video {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    height: 90vh;
+    max-width: none;
+    object-fit: contain;
+    background-color: #050505;
+    border: 6px solid var(--neon-pink);
+    border-radius: 16px;
+    box-shadow: 0 0 40px var(--neon-pink), 0 0 100px rgba(255, 0, 85, 0.6);
+    z-index: 9999; /* Forces video above everything except the return button */
+}
+
+/* --- Finale Text Styling --- */
+.finale-mode h2 {
+    font-size: 36px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.finale-mode .subtitle {
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    color: #888;
+    font-style: normal;
+    text-shadow: none;
+}
+
+/* --- Clickable Gallery Images --- */
+.gallery-img {
+    width: 120px; 
+    height: 120px; 
+    object-fit: cover; 
+    border-radius: 10px; 
+    border: 2px solid var(--neon-pink);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* --- The Image Enlarge Modal (Lightbox) --- */
+#image-modal {
+    display: none; 
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85); 
+    backdrop-filter: blur(8px);
+    z-index: 15000; 
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out; 
+}
+
+#enlarged-img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 4px solid var(--neon-pink);
+    border-radius: 12px;
+    box-shadow: 0 0 40px var(--neon-pink);
+    animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

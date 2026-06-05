@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <!-- Elegant Vintage & Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cinematic Vignette Overlay -->
+    <div class="vignette"></div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" src="audio/bgm.mp3" loop></audio>
+
+    <!-- Screen 0: The Welcome Page -->
+    <div id="welcome-screen" class="screen active">
+        <h2 style="font-size: 42px; margin-top: 20px;">Let's go... ✨</h2>
+        <button class="glow-btn" onclick="startJourney()" style="margin-top: 30px;">Continue 🚀</button>
+    </div>
+
+    <!-- Screen 1: The Math Game -->
+    <div id="math-screen" class="screen">
+        <h2>Hmm, you are here for a special gift... 🎁</h2>
+        <p>First, we have to see if you are worthy. How much do you love me? 🙄</p>
+        <button id="love-btn" class="glow-btn" onclick="doubleLove()">2 times 💖</button>
+    </div>
+
+    <!-- Screen 2: The Main Menu -->
+    <div id="menu-screen" class="screen">
+        <h2>Okay, okay! We get it, you love Kunal a lot! 🥰</h2>
+        <p>Just so you know, Kunal loves you a lot too, so don't be scared. Choose your gift: 👇</p>
+        <div class="menu-grid">
+            <button class="glow-btn" onclick="openScreen('kiss-screen')">1. Kisses 💋</button>
+            <button class="glow-btn" onclick="openScreen('lines-screen')">2. Pick-up Lines 🎭</button>
+            <button class="glow-btn" onclick="openScreen('photo-screen'); startPhotoGame();">3. Cute Pics 📸</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Kisses -->
+    <div id="kiss-screen" class="screen">
+        <h2>How many do you want? (Max 5) 😘</h2>
+        <input type="number" id="kiss-count" min="1" max="5" class="sleek-input">
+        <br>
+        <button class="glow-btn" onclick="playKissVideo()">Show Me 💌</button>
+        <video id="kiss-player" controls></video>
+        <button class="back-btn" onclick="returnToMenu(1)">Return ↩️</button>
+    </div>
+
+    <!-- Screen 4: Pick-up Lines (UPDATED) -->
+    <div id="lines-screen" class="screen">
+        <h2>What kind of mood are we in? 🧐</h2>
+        <button class="glow-btn" onclick="if(confirm('Are you sure you are comfortable with this? 👀')) playLineSequence('naughty')">Naughty 😈</button>
+        <button class="glow-btn" onclick="playLineSequence('sweet')">Sweet 🥺</button>
+        <button class="glow-btn" onclick="playLineSequence('smooth')">Smooth 😎</button>
+        
+        <!-- The input box for number of lines has been removed -->
+        <video id="line-player" controls></video>
+        <button class="back-btn" onclick="returnToMenu(2)">Return ↩️</button>
+    </div>
+
+    <!-- Screen 5: Photo Game -->
+    <div id="photo-screen" class="screen">
+        <div id="photo-intro">
+            <h2>Ohhh it's so embarrassing... you sure you want to see them? 🫣😳</h2>
+            <button class="glow-btn" onclick="beginCatchGame()">Yes, show me! 🙈</button>
+        </div>
+        <div id="game-area">
+            <h3 id="timer-display" class="glow-text">Time: 15s ⏳ | Caught: 0/7 🥝</h3>
+        </div>
+        <div id="photo-gallery" style="display:none;">
+            <h2>Okay, you earned it... 💖</h2>
+            
+            <!-- The 7 Image Tags -->
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px;">
+                <img src="photos/photo-1.jpg" onclick="enlargeImage(this.src)" class="gallery-img">
+                <img src="photos/photo-2.jpg" onclick="enlargeImage(this.src)" class="gallery-img">
+                <img src="photos/photo-3.jpg" onclick="enlargeImage(this.src)" class="gallery-img">
+                <img src="photos/photo-4.jpg" onclick="enlargeImage(this.src)" class="gallery-img">
+                <img src="photos/photo-5.jpg" onclick="enlargeImage(this.src)" class="gallery-img">
+                <img src="photos/photo-6.jpg" onclick="enlargeImage(this.src)" class="gallery-img">
+                <img src="photos/photo-7.jpg" onclick="enlargeImage(this.src)" class="gallery-img">
+            </div>
+
+            <button class="back-btn" onclick="returnToMenu(3)">Return ↩️</button>
+        </div>
+    </div>
+
+    <!-- Screen 6: Finale -->
+    <div id="finale-screen" class="screen finale-mode">
+        <h2 id="finale-text" onclick="nextFinaleStep()">Come closer... 💕 <br><span class="subtitle">(Click to continue)</span></h2>
+        <audio id="finale-audio" src="audio/message.mp3"></audio>
+    </div>
+
+    <!-- The Image Enlarge Overlay -->
+    <div id="image-modal" onclick="closeImageModal()">
+        <img id="enlarged-img" src="">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
